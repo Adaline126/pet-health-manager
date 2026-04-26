@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宠物健康养护小管家</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo">
+                    <span class="logo-icon">&#128062;</span>
+                    <h1>宠物健康养护小管家</h1>
+                </div>
+            </div>
+            <div class="header-right">
+                <select id="current-pet-selector" class="pet-selector"></select>
+                <button id="add-pet-btn" class="btn btn-icon" title="添加宠物">+</button>
+            </div>
+        </header>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="nav-item active" data-module="pet-profiles">
+                    <span class="nav-icon">&#128100;</span>
+                    <span class="nav-text">宠物档案</span>
+                </li>
+                <li class="nav-item" data-module="care-plans">
+                    <span class="nav-icon">&#128203;</span>
+                    <span class="nav-text">养护计划</span>
+                </li>
+                <li class="nav-item" data-module="health-records">
+                    <span class="nav-icon">&#128204;</span>
+                    <span class="nav-text">健康记录</span>
+                </li>
+                <li class="nav-item" data-module="supplies">
+                    <span class="nav-icon">&#128230;</span>
+                    <span class="nav-text">用品库存</span>
+                </li>
+                <li class="nav-item" data-module="guide">
+                    <span class="nav-icon">&#128218;</span>
+                    <span class="nav-text">新手指南</span>
+                </li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <!-- 宠物档案模块 -->
+            <section id="pet-profiles" class="module active">
+                <div class="module-header">
+                    <h2>宠物档案管理</h2>
+                    <button id="add-pet-card-btn" class="btn btn-primary">添加宠物</button>
+                </div>
+                <div id="pet-cards-container" class="cards-grid"></div>
+            </section>
+
+            <!-- 养护计划模块 -->
+            <section id="care-plans" class="module">
+                <div class="module-header">
+                    <h2>养护计划管理</h2>
+                    <button id="add-care-plan-btn" class="btn btn-primary">添加计划</button>
+                </div>
+                <div class="care-plan-filters">
+                    <select id="care-plan-status-filter">
+                        <option value="all">全部</option>
+                        <option value="pending">待完成</option>
+                        <option value="completed">已完成</option>
+                        <option value="overdue">已过期</option>
+                    </select>
+                </div>
+                <div id="reminders-container" class="reminders-section"></div>
+                <div id="care-plans-container" class="cards-list"></div>
+            </section>
+
+            <!-- 健康记录模块 -->
+            <section id="health-records" class="module">
+                <div class="module-header">
+                    <h2>健康与就医记录</h2>
+                    <button id="add-health-record-btn" class="btn btn-primary">添加记录</button>
+                </div>
+                <div class="record-tabs">
+                    <button class="tab-btn active" data-tab="medical">就医记录</button>
+                    <button class="tab-btn" data-tab="health-data">健康数据</button>
+                    <button class="tab-btn" data-tab="timeline">时间轴</button>
+                </div>
+                <div id="medical-records" class="tab-content active"></div>
+                <div id="health-data" class="tab-content"></div>
+                <div id="timeline-content" class="tab-content"></div>
+            </section>
+
+            <!-- 用品库存模块 -->
+            <section id="supplies" class="module">
+                <div class="module-header">
+                    <h2>宠物用品管理</h2>
+                    <button id="add-supply-btn" class="btn btn-primary">添加用品</button>
+                </div>
+                <div id="supply-alerts" class="alerts-section"></div>
+                <div class="supplies-filters">
+                    <select id="supply-category-filter">
+                        <option value="all">全部分类</option>
+                        <option value="food">食品</option>
+                        <option value="medicine">药品</option>
+                        <option value="supplies">用品</option>
+                    </select>
+                    <select id="supply-status-filter">
+                        <option value="all">全部状态</option>
+                        <option value="expiring">临期</option>
+                        <option value="low-stock">库存不足</option>
+                    </select>
+                </div>
+                <div id="supplies-container" class="cards-list"></div>
+            </section>
+
+            <!-- 新手指南模块 -->
+            <section id="guide" class="module">
+                <div class="module-header">
+                    <h2>新手养宠指南</h2>
+                </div>
+                <div class="guide-categories">
+                    <div class="category-cards">
+                        <div class="guide-category-card" data-category="kitten">
+                            <div class="category-icon">&#128049;</div>
+                            <h3>幼猫养护</h3>
+                            <p>0-12个月幼猫的科学养护指南</p>
+                        </div>
+                        <div class="guide-category-card" data-category="kitten-adult">
+                            <div class="category-icon">&#128049;</div>
+                            <h3>成猫养护</h3>
+                            <p>1-7岁成猫的日常护理要点</p>
+                        </div>
+                        <div class="guide-category-card" data-category="puppy">
+                            <div class="category-icon">&#128054;</div>
+                            <h3>幼犬养护</h3>
+                            <p>0-12个月幼犬的科学养护指南</p>
+                        </div>
+                        <div class="guide-category-card" data-category="puppy-adult">
+                            <div class="category-icon">&#128054;</div>
+                            <h3>成犬养护</h3>
+                            <p>1-7岁成犬的日常护理要点</p>
+                        </div>
+                        <div class="guide-category-card" data-category="emergency">
+                            <div class="category-icon">&#9888;&#65039;</div>
+                            <h3>应急处置</h3>
+                            <p>常见突发健康问题应对指南</p>
+                        </div>
+                        <div class="guide-category-card" data-category="nutrition">
+                            <div class="category-icon">&#127831;</div>
+                            <h3>营养喂养</h3>
+                            <p>科学喂养与营养搭配指南</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="guide-content" class="guide-content"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 添加/编辑宠物弹窗 -->
+    <div id="pet-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>宠物信息</h3>
+                <span class="close-btn">&times;</span>
+            </div>
+            <form id="pet-form">
+                <input type="hidden" id="pet-id">
+                <div class="form-group">
+                    <label for="pet-name">宠物名称</label>
+                    <input type="text" id="pet-name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="pet-species">物种</label>
+                        <select id="pet-species" required>
+                            <option value="cat">猫</option>
+                            <option value="dog">狗</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pet-breed">品种</label>
+                        <input type="text" id="pet-breed" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="pet-gender">性别</label>
+                        <select id="pet-gender" required>
+                            <option value="male">公</option>
+                            <option value="female">母</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pet-birthday">生日</label>
+                        <input type="date" id="pet-birthday" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="pet-weight">体重(kg)</label>
+                        <input type="number" id="pet-weight" step="0.1" min="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pet-neutered">绝育状态</label>
+                        <select id="pet-neutered" required>
+                            <option value="no">未绝育</option>
+                            <option value="yes">已绝育</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="pet-allergies">过敏史</label>
+                    <textarea id="pet-allergies" rows="2" placeholder="如有过敏史，请详细说明"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="pet-medical-history">基础病史</label>
+                    <textarea id="pet-medical-history" rows="2" placeholder="如有基础病史，请详细说明"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary cancel-btn">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 添加/编辑养护计划弹窗 -->
+    <div id="care-plan-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>养护计划</h3>
+                <span class="close-btn">&times;</span>
+            </div>
+            <form id="care-plan-form">
+                <input type="hidden" id="care-plan-id">
+                <div class="form-group">
+                    <label for="care-plan-type">养护类型</label>
+                    <select id="care-plan-type" required>
+                        <option value="vaccine">疫苗接种</option>
+                        <option value="internal-deworm">体内驱虫</option>
+                        <option value="external-deworm">体外驱虫</option>
+                        <option value="medication">喂药</option>
+                        <option value="checkup">体检</option>
+                        <option value="grooming">毛发护理</option>
+                        <option value="dental">口腔护理</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="care-plan-name">计划名称</label>
+                    <input type="text" id="care-plan-name" required placeholder="例如：第一次疫苗接种">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="care-plan-start-date">开始日期</label>
+                        <input type="date" id="care-plan-start-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="care-plan-frequency">周期频率</label>
+                        <select id="care-plan-frequency" required>
+                            <option value="once">仅一次</option>
+                            <option value="daily">每天</option>
+                            <option value="weekly">每周</option>
+                            <option value="monthly">每月</option>
+                            <option value="quarterly">每季度</option>
+                            <option value="yearly">每年</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="care-plan-notes">备注</label>
+                    <textarea id="care-plan-notes" rows="2" placeholder="补充说明"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary cancel-btn">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 添加/编辑健康记录弹窗 -->
+    <div id="health-record-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>健康记录</h3>
+                <span class="close-btn">&times;</span>
+            </div>
+            <form id="health-record-form">
+                <input type="hidden" id="health-record-id">
+                <div class="form-group">
+                    <label for="health-record-type">记录类型</label>
+                    <select id="health-record-type" required>
+                        <option value="medical">就医记录</option>
+                        <option value="health-data">健康数据</option>
+                    </select>
+                </div>
+                <div id="medical-fields">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="hospital-name">就诊医院</label>
+                            <input type="text" id="hospital-name" placeholder="医院名称">
+                        </div>
+                        <div class="form-group">
+                            <label for="doctor-name">主治医生</label>
+                            <input type="text" id="doctor-name" placeholder="医生姓名">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="diagnosis">诊断结果</label>
+                        <textarea id="diagnosis" rows="2" placeholder="请详细描述诊断结果"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="medication-plan">用药方案</label>
+                        <textarea id="medication-plan" rows="2" placeholder="请详细描述用药方案"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="follow-up-date">复查日期</label>
+                        <input type="date" id="follow-up-date">
+                    </div>
+                    <div class="form-group">
+                        <label for="record-notes">备注</label>
+                        <textarea id="record-notes" rows="2" placeholder="检查报告备注等"></textarea>
+                    </div>
+                </div>
+                <div id="health-data-fields" style="display:none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="record-date">记录日期</label>
+                            <input type="date" id="record-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="weight">体重(kg)</label>
+                            <input type="number" id="weight-record" step="0.1" min="0.1" placeholder="kg">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="temperature">体温(°C)</label>
+                            <input type="number" id="temperature" step="0.1" placeholder="°C">
+                        </div>
+                        <div class="form-group">
+                            <label for="appetite">食欲</label>
+                            <select id="appetite">
+                                <option value="">未记录</option>
+                                <option value="normal">正常</option>
+                                <option value="good">良好</option>
+                                <option value="poor">较差</option>
+                                <option value="none">无食欲</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="health-notes">备注</label>
+                        <textarea id="health-notes" rows="2" placeholder="其他健康情况"></textarea>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary cancel-btn">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 添加/编辑用品弹窗 -->
+    <div id="supply-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>用品信息</h3>
+                <span class="close-btn">&times;</span>
+            </div>
+            <form id="supply-form">
+                <input type="hidden" id="supply-id">
+                <div class="form-group">
+                    <label for="supply-name">用品名称</label>
+                    <input type="text" id="supply-name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="supply-category">分类</label>
+                        <select id="supply-category" required>
+                            <option value="food">食品</option>
+                            <option value="medicine">药品</option>
+                            <option value="supplies">用品</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="supply-quantity">库存数量</label>
+                        <input type="number" id="supply-quantity" min="0" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="supply-min-quantity">最低库存</label>
+                        <input type="number" id="supply-min-quantity" min="0" value="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="supply-unit">单位</label>
+                        <input type="text" id="supply-unit" value="个" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="purchase-date">购买日期</label>
+                        <input type="date" id="purchase-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expiry-date">保质期</label>
+                        <input type="date" id="expiry-date">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="supply-notes">备注</label>
+                    <textarea id="supply-notes" rows="2" placeholder="品牌、规格等"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary cancel-btn">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 指南详情弹窗 -->
+    <div id="guide-modal" class="modal">
+        <div class="modal-content guide-modal-content">
+            <div class="modal-header">
+                <h3 id="guide-modal-title">指南详情</h3>
+                <span class="close-btn">&times;</span>
+            </div>
+            <div id="guide-modal-body" class="guide-modal-body"></div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
